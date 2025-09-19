@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cursos e Mentorias</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap');
+
+        :root {
+            --cor-fundo: #000;
+            --cor-principal: #00008B; /* Azul Marinho */
+            --cor-neon: #2b00ff; /* Azul Neon */
+            --cor-secundaria: #fff;
+        }
+
+        body {
+            background-color: var(--cor-fundo);
+            color: var(--cor-secundaria);
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 40px 20px; /* Adicionado padding para espaço no topo e base */
+            min-height: 100vh;
+            text-align: center;
+            position: relative;
+            /* A linha abaixo foi removida para permitir a rolagem */
+            /* overflow: hidden; */
+        }
+
+        /* Estilos para o background animado */
+        .background-animated {
+            position: fixed; /* 'fixed' para que as bolhas fiquem paradas no fundo */
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .bubble {
+            position: absolute;
+            background-color: rgba(43, 0, 255, 0.3); /* Cor neon com transparência */
+            border-radius: 50%;
+            animation: moveBubbles 15s infinite ease-in-out alternate;
+            box-shadow: 0 0 10px var(--cor-neon), 0 0 30px var(--cor-neon);
+        }
+
+        /* Animação das bolhas */
+        @keyframes moveBubbles {
+            0% {
+                transform: translate(0, 0) scale(1);
+                opacity: 0.7;
+            }
+            25% {
+                transform: translate(20vw, 30vh) scale(1.1);
+                opacity: 0.8;
+            }
+            50% {
+                transform: translate(-15vw, 60vh) scale(0.9);
+                opacity: 0.6;
+            }
+            75% {
+                transform: translate(30vw, 20vh) scale(1.2);
+                opacity: 0.9;
+            }
+            100% {
+                transform: translate(0, 0) scale(1);
+                opacity: 0.7;
+            }
+        }
+
+        /* Ajustes para bolhas individuais */
+        .bubble:nth-child(1) {
+            width: 100px; height: 100px;
+            top: 10%; left: 5%;
+            animation-duration: 18s;
+            animation-delay: 0s;
+        }
+        .bubble:nth-child(2) {
+            width: 150px; height: 150px;
+            top: 40%; left: 80%;
+            animation-duration: 22s;
+            animation-delay: -3s;
+        }
+        .bubble:nth-child(3) {
+            width: 80px; height: 80px;
+            top: 70%; left: 20%;
+            animation-duration: 16s;
+            animation-delay: -6s;
+        }
+        .bubble:nth-child(4) {
+            width: 120px; height: 120px;
+            top: 20%; left: 60%;
+            animation-duration: 20s;
+            animation-delay: -9s;
+        }
+        .bubble:nth-child(5) {
+            width: 90px; height: 90px;
+            top: 85%; left: 90%;
+            animation-duration: 17s;
+            animation-delay: -12s;
+        }
+        .bubble:nth-child(6) {
+            width: 110px; height: 110px;
+            top: 55%; left: 10%;
+            animation-duration: 19s;
+            animation-delay: -15s;
+        }
+        .bubble:nth-child(7) {
+            width: 70px; height: 70px;
+            top: 5%; left: 40%;
+            animation-duration: 15s;
+            animation-delay: -1s;
+        }
+        .bubble:nth-child(8) {
+            width: 130px; height: 130px;
+            top: 75%; left: 50%;
+            animation-duration: 21s;
+            animation-delay: -8s;
+        }
+
+        .container {
+            max-width: 800px;
+            padding: 30px;
+            background: rgba(0, 0, 0, 0.7);
+            border-radius: 15px;
+            box-shadow: 0 0 20px var(--cor-principal);
+            border: 2px solid var(--cor-principal);
+            position: relative;
+            z-index: 1;
+            margin: 0 auto; /* Centraliza o container horizontalmente */
+        }
+
+        h1 {
+            font-size: 2.5em;
+            text-transform: uppercase;
+            font-weight: 700;
+            color: var(--cor-neon);
+            text-shadow: 0 0 10px var(--cor-neon), 0 0 20px var(--cor-neon);
+            animation: flicker 1.5s infinite alternate;
+        }
+
+        @keyframes flicker {
+            0% { text-shadow: 0 0 10px var(--cor-neon), 0 0 20px var(--cor-neon); }
+            100% { text-shadow: 0 0 5px var(--cor-neon), 0 0 10px var(--cor-neon); }
+        }
+
+        p {
+            font-size: 1.1em;
+            line-height: 1.6;
+            margin-bottom: 25px;
+            color: #ccc;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+            margin-top: 25px;
+        }
+        
+        li {
+            padding: 10px;
+            background: rgba(0, 0, 0, 0.6);
+            border-radius: 8px;
+            margin-bottom: 10px;
+            border-left: 3px solid var(--cor-principal);
+            text-align: left;
+            transition: transform 0.3s ease;
+        }
+
+        li:hover {
+            transform: translateX(10px);
+        }
+
+        .btn-link {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 15px 30px;
+            background-color: var(--cor-neon);
+            color: var(--cor-fundo);
+            text-decoration: none;
+            font-weight: 700;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 15px var(--cor-neon);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 0 15px var(--cor-neon); }
+            50% { transform: scale(1.05); box-shadow: 0 0 25px var(--cor-neon); }
+            100% { transform: scale(1); box-shadow: 0 0 15px var(--cor-neon); }
+        }
+
+        .btn-link:hover {
+            background-color: var(--cor-secundaria);
+            color: var(--cor-fundo);
+            box-shadow: 0 0 20px var(--cor-secundaria);
+        }
+
+        /* Media Queries para Responsividade */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2em;
+            }
+            p {
+                font-size: 1em;
+            }
+            .btn-link {
+                padding: 12px 25px;
+                font-size: 0.9em;
+            }
+            .container {
+                padding: 20px;
+            }
+            .bubble {
+                width: 60px; height: 60px;
+                box-shadow: 0 0 10px var(--cor-neon), 0 0 20px var(--cor-neon);
+            }
+            .bubble:nth-child(1) { width: 70px; height: 70px; }
+            .bubble:nth-child(2) { width: 100px; height: 100px; }
+            .bubble:nth-child(3) { width: 50px; height: 50px; }
+            .bubble:nth-child(4) { width: 80px; height: 80px; }
+            .bubble:nth-child(5) { width: 60px; height: 60px; }
+            .bubble:nth-child(6) { width: 90px; height: 90px; }
+            .bubble:nth-child(7) { width: 40px; height: 40px; }
+            .bubble:nth-child(8) { width: 100px; height: 100px; }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 1.8em;
+            }
+            p {
+                font-size: 0.9em;
+            }
+            .btn-link {
+                padding: 10px 20px;
+                font-size: 0.8em;
+            }
+            .container {
+                padding: 15px;
+            }
+            .bubble {
+                width: 40px; height: 40px;
+                box-shadow: 0 0 8px var(--cor-neon), 0 0 15px var(--cor-neon);
+            }
+            .bubble:nth-child(1) { width: 50px; height: 50px; }
+            .bubble:nth-child(2) { width: 70px; height: 70px; }
+            .bubble:nth-child(3) { width: 30px; height: 30px; }
+            .bubble:nth-child(4) { width: 60px; height: 60px; }
+            .bubble:nth-child(5) { width: 40px; height: 40px; }
+            .bubble:nth-child(6) { width: 70px; height: 70px; }
+            .bubble:nth-child(7) { width: 25px; height: 25px; }
+            .bubble:nth-child(8) { width: 80px; height: 80px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="background-animated">
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+</div>
+
+<div class="container">
+    <h1>Cursos e Mentorias</h1>
+    
+    <p>Quer transformar sua vida profissional e alcançar novos patamares? No mundo de hoje, investir em conhecimento é a chave para o sucesso. Seja para iniciar uma nova carreira, aprimorar suas habilidades ou se tornar um especialista, os cursos e mentorias são o caminho mais rápido para você chegar lá.</p>
+    
+    <p>Oferecemos uma curadoria de materiais completos e práticos, criados por profissionais que são referências em suas áreas. Esqueça o conteúdo genérico: aqui você encontra o conhecimento real, focado em resultados e no seu crescimento. Nossas indicações cobrem diversas áreas, como:</p>
+    
+    <ul>
+        <li>**Desenvolvimento de Habilidades:** Aprenda desde oratória e liderança até ferramentas de produtividade e gestão de projetos.</li>
+        <li>**Empreendedorismo e Negócios:** Descubra como tirar sua ideia do papel, construir um negócio sólido e escalar seus resultados.</li>
+        <li>**Marketing Digital:** Domine as estratégias para alavancar sua marca nas redes sociais, criar conteúdo impactante e vender online.</li>
+    </ul>
+
+    <p>Nossa missão é te guiar na jornada do aprendizado. Por isso, reunimos todos os cursos em um único lugar: nosso grupo exclusivo no WhatsApp. Lá, você terá acesso a todas as novidades, dicas e ainda poderá interagir com uma comunidade de pessoas com os mesmos objetivos que você.</p>
+    
+    <a href="https://chat.whatsapp.com/I8090mxmweG5nH7R1pDXcG?mode=ems_copy_t" class="btn-link" id="link-whatsapp">
+        ENTRAR NO GRUPO
+    </a>
+
+</div>
+
+<script>
+    document.getElementById('link-whatsapp').addEventListener('click', function(event) {
+        console.log('Botão clicado! Redirecionando para o WhatsApp.');
+    });
+</script>
+
+</body>
+</html>
